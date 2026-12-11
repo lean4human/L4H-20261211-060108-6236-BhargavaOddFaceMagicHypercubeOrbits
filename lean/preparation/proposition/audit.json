@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Odd dimensions start at one. Dimension zero is even and excluded, while the one-dimensional case remains in the proposition.",
+      "clause": "domain",
+      "conclusion": "The hypotheses govern both sides of the equivalence and retain the arbitrary-ring scope of the final odd-dimensional question on page twenty-nine.",
+      "definitions": "The natural number dimension with Odd n is a positive odd integer. Finset R represents a finite set of distinct ring elements.",
+      "dependencies": "The domain uses the usual Mathlib ring, natural number, parity and finite set types. The target introduces no characteristic or invertibility hypothesis.",
+      "hypotheses": "The cardinality equation requires exactly one entry per Boolean cube vertex. The paper asks for a given ring and entry set of size two to the dimension.",
+      "nonvacuity": "There are admissible entry sets, for example consecutive integers in the integer ring in each positive odd dimension. An admissible set is nonempty by its cardinality.",
+      "quantifiers": "The quantifiers range over every unital ring, every odd natural dimension and every finite entry set of the required cardinality.",
+      "scope_and_credit": "Manjul Bhargava posed the arbitrary-ring prescribed-entry question and its odd-dimensional analogue in the final list on printed page twenty-nine.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In dimension one the two vertices correspond to the empty subset and the sole singleton. Injection requires their two labels to be different.",
+      "clause": "entries",
+      "conclusion": "Each permitted labeling is a bijection from the cube vertices onto the prescribed finite set, in agreement with the source request for a set of entries.",
+      "definitions": "Subsets of the coordinates encode Boolean vertices as in equations one through three of the paper. The image-membership condition and injection encode the exact entries.",
+      "dependencies": "The identification of vertices uses the Boolean subset indexing of section two. Mathlib finite sets implement this identification directly.",
+      "hypotheses": "The required set has cardinality equal to the number of vertices. The conditions on the labeling use every entry once and exclude values outside the set.",
+      "nonvacuity": "A finite entry set of the stipulated size can be labeled bijectively because both finite sets have the same cardinality. The face condition is a separate requirement.",
+      "quantifiers": "Every labeling is a function on all coordinate subsets. For each element of the ring the membership equivalence holds, and the function is injective.",
+      "scope_and_credit": "Bhargava specifies sets of entries in the final list of questions. Exact-once labeling is the prescribed distinct-entry interpretation of that request.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In one dimension no pair of distinct free coordinates exists. The universal face condition is vacuous, with a witness available from the ring.",
+      "clause": "face-sum",
+      "conclusion": "All four labels sum to the common element with the same addition and equality as the original face equation on printed page twelve.",
+      "definitions": "The face vertices are the subset itself, its two single insertions, and the double insertion. These four vertices form exactly the coordinate square of equation four.",
+      "dependencies": "Section two equations one through four give the coordinate form. The fixed upstream FaceMagic definition at lines forty-four through forty-seven is the same predicate.",
+      "hypotheses": "The two nonmembership conditions and the inequality ensure that the two coordinates are distinct and both are free at the base vertex.",
+      "nonvacuity": "In every dimension at least two there is a square with empty base and two different coordinates, so the actual common sum is uniquely determined by a labeling.",
+      "quantifiers": "One ring element is chosen for each face-magic labeling and it must serve all subsets and all ordered pairs of distinct coordinates outside each subset.",
+      "scope_and_credit": "Bhargava defines the face-magic condition. The TrureTuring unrestricted-array theorem uses exactly this condition and supplies reconstruction evidence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With one coordinate there is only the identity coordinate permutation and the two possible flip sets, giving exactly the two symmetries of the segment.",
+      "clause": "coordinate-orbit",
+      "conclusion": "The equality describes exactly the orbit under the ordinary hypercube symmetry group, namely independent coordinate flips and coordinate permutations.",
+      "definitions": "Mapping the subset by an equivalence realizes the coordinate permutation. The union of the two relative complements realizes symmetric difference with the flip set.",
+      "dependencies": "The ordinary hypercube group is the semidirect product of independent coordinate flips and coordinate permutations as described in the introduction and Theorem Ten.",
+      "hypotheses": "The two functions are on the full cube. In the final existence statement each is also face-magic and uses the prescribed entries bijectively.",
+      "nonvacuity": "The identity permutation and empty flip set give the identity action. A coordinate flip is also available in every positive dimension.",
+      "quantifiers": "There exist a single set of coordinates to flip and a single coordinate permutation that work simultaneously for every vertex subset.",
+      "scope_and_credit": "The group is the ordinary Weyl group used by Bhargava in the even-dimensional question and inherited by the odd-dimensional analogue on printed page twenty-nine.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton neighbor set cannot supply two distinct values in dimension one. For all odd dimensions at least three the set can supply two neighbors.",
+      "clause": "candidate-pairs",
+      "conclusion": "The candidate-sum membership condition matches the equation of any square based at the anchor, with the opposite vertex supplying the fourth value.",
+      "definitions": "The neighbor set is drawn from the entries outside the anchor. A candidate face sum is the sum of the anchor, two distinct neighbor values and a fourth value from the entries.",
+      "dependencies": "The face equation on printed page twelve with the empty base determines the candidate sum. Only finite set enumeration and ring addition are required.",
+      "hypotheses": "The subset, exclusion and cardinality requirements implement the neighbors of the anchor in a bijective labeling. The two neighbors must be distinct.",
+      "nonvacuity": "For any actual face-magic bijection in dimension at least two, translating the anchor to the empty vertex gives candidate data from an actual face.",
+      "quantifiers": "For each anchor from the entry set, a candidate consists of an unordered set of exactly dimension-many values and a ring element satisfying the displayed existential test.",
+      "scope_and_credit": "The neighborhood candidate test is the explicit derived criterion for Bhargava’s question. The paper’s original sentence asks which entry sets produce multiple orbits.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty subset reconstructs the anchor, a singleton reconstructs its member, and a two-element subset reconstructs the fourth value of the anchor face.",
+      "clause": "integer-reconstruction",
+      "conclusion": "The reconstructed value set equals precisely the prescribed entry set. The sign, subtraction, floor coefficient and equality direction agree with the frozen formula.",
+      "definitions": "A finite subset of the membership subtype is a subset of the neighbor values. Its cardinality gives the sign and coefficients, and summing the values gives the stated finite sum.",
+      "dependencies": "The fixed upstream private signedFormula and its face and determination lemmas at lines seventy-five through two hundred nine supply the integral recurrence evidence.",
+      "hypotheses": "The neighbor set has exactly dimension-many distinct elements. Cardinality divided by two is natural-number floor division followed by conversion to the ring.",
+      "nonvacuity": "The finite neighbor subset domain has exactly as many elements as the entry set. Equality of its image with that set therefore implies injectivity by finite cardinality.",
+      "quantifiers": "For every ring element membership in the entry set is equivalent to existence of a subset of the finite neighbor set yielding that element.",
+      "scope_and_credit": "The integral coordinates are credited to the TrureTuring contributors. The frozen entry-set equality is the derived orbit-test formulation of Bhargava’s question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In dimension one the two possible bijections lie in the same flip orbit. In dimensions at least three a common face sum is uniquely determined and invariant under coordinate symmetries.",
+      "clause": "two-orbits-criterion",
+      "conclusion": "Both implications are retained. At a fixed anchor, coordinate flips normalize its unique position and coordinate permutations forget the neighbor ordering. The common face sum and unordered neighbors determine the class through the integral reconstruction.",
+      "definitions": "The orbit relation is the coordinate action, the valid labelings are the face-magic bijections, and each qualifying pair is defined by the finite candidate and reconstruction tests.",
+      "dependencies": "The upstream reconstruction and uniqueness lemmas give the array-level correspondence. Orbit invariance, anchor normalization and cardinality of the exact image are additional obligations of the frozen equivalence.",
+      "hypotheses": "Odd dimension and entry cardinality hold throughout. The dimension lower bound on the right side expresses the impossibility of two classes in dimension one.",
+      "nonvacuity": "Each qualifying pair reconstructs a bijective labeling by the exact image and equal finite cardinalities. Since the anchor exists, the universal anchor requirement cannot hold solely through an empty entry set.",
+      "quantifiers": "The left side requires two distinct symmetry classes of valid labelings. The right side requires every possible anchor to admit two qualifying pairs with inequality in at least one component.",
+      "scope_and_credit": "Manjul Bhargava independently asks the odd-dimensional question in the second item on page twenty-nine. The implementation supplies the finite criterion, using the cited integral coordinates. The archived module theorem settles the first item only.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "714dfbdaa6b188eb3a721295f4cf89554c611d8b4f0053f1055cad6483d133b6",
+  "repository": "lean4human/L4H-20261211-060108-6236-BhargavaOddFaceMagicHypercubeOrbits",
+  "reviewer_operation": "site-review-uJEqiaowx-5HgnTYheFSDjEoXuNTG4njMPQak0HVUx4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete source question is on printed page twenty-nine of Bhargava’s first arXiv version, in the final sentence of the second item: “We may also ask the analogous questions for face-magic hypercubes of dimension n where n is odd.” Its preceding sentence supplies the arbitrary ring, finite entry set of the required size, and multiple ordinary Weyl-group orbits. Equations one through four on pages eleven and twelve define all coordinate vertices and common face sums. The group identification in the introduction uses independent flips and coordinate permutations. The frozen manuscript’s proposed criterion expresses the classification by a finite test: normalize the unique vertex labeled by the anchor, record its unordered neighbor values and common face sum, and use the integral reconstruction coordinates. The source asks this classification and the fixed integral formula is credited to the later TrureTuring work. The complete equivalence, including its one-dimensional boundary, is the target under review. The adjacent even-dimensional and subset-sum recovery questions have their own source locations.",
+  "source_digest": "bc998794d299285f4df0976a562ea852dffe4ae1ac5652086c149a751d4a4066",
+  "target_id": "proposition"
+}
