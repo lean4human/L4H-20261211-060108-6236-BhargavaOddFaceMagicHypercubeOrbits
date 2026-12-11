@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let \\(R\\) be any unital ring, let \\(n\\) be a positive odd integer, and let \\(E\\subseteq R\\) be a finite set with \\(|E|=2^n\\).",
+      "id": "domain",
+      "lean_fragment": "∀ (R : Type*) [Ring R] (n : ℕ), Odd n →\n      ∀ (E : Finset R), E.card = 2 ^ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write \\([n]=\\{1,\\ldots,n\\}\\). A labeling \\(f\\) assigns one entry to each subset of \\([n]\\), with every element of \\(E\\) used exactly once.",
+      "id": "entries",
+      "lean_fragment": "let hasEntries : (Finset (Fin n) → R) → Prop := fun f =>\n          Function.Injective f ∧ ∀ r : R, r ∈ E ↔ ∃ S : Finset (Fin n), f S = r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It is face-magic if there is a common sum \\(C\\in R\\) such that every \\(S\\subseteq[n]\\) and every pair of distinct \\(i,j\\in[n]\\setminus S\\) satisfy\n\\[\nf(S)+f(S\\cup\\{i\\})+f(S\\cup\\{j\\})+f(S\\cup\\{i,j\\})=C.\n\\]",
+      "id": "face-sum",
+      "lean_fragment": "let faceMagic : (Finset (Fin n) → R) → Prop := fun f =>\n          ∃ C : R, ∀ (S : Finset (Fin n)) (i j : Fin n),\n            i ∉ S → j ∉ S → i ≠ j →\n              f S + f (insert i S) + f (insert j S) + f (insert i (insert j S)) = C",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The group \\(W(B_n)\\) acts by permuting the coordinates and independently flipping them. Thus \\(f\\) and \\(g\\) belong to the same orbit exactly when \\(g(S)=f(T\\mathbin{\\triangle}\\sigma(S))\\) for every \\(S\\subseteq[n]\\), for some \\(T\\subseteq[n]\\) and permutation \\(\\sigma\\) of \\([n]\\). Here \\(\\triangle\\) denotes symmetric difference.",
+      "id": "coordinate-orbit",
+      "lean_fragment": "let sameOrbit : (Finset (Fin n) → R) → (Finset (Fin n) → R) → Prop := fun f g =>\n          ∃ (T : Finset (Fin n)) (σ : Equiv.Perm (Fin n)),\n            ∀ S : Finset (Fin n),\n              let permuted := S.map σ.toEmbedding\n              g S = f ((T \\ permuted) ∪ (permuted \\ T))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Fix any \\(a\\in E\\). For \\(n\\)-element subsets \\(B\\subseteq E\\setminus\\{a\\}\\), take candidate constants \\(C=a+u+v+d\\) with distinct \\(u,v\\in B\\) and \\(d\\in E\\).",
+      "id": "candidate-pairs",
+      "lean_fragment": "B ⊆ E ∧ a ∉ B ∧ B.card = n ∧\n            (∃ u ∈ B, ∃ v ∈ B, u ≠ v ∧ ∃ d ∈ E, C = a + u + v + d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Keep a pair \\((B,C)\\) exactly when\n\\[\nE=\\left\\{(-1)^{|U|}\\left((1-|U|)a-\\sum_{b\\in U} b+\n  \\left\\lfloor\\frac{|U|}{2}\\right\\rfloor C\\right)\\ \\middle|\\ U\\subseteq B\\right\\}.\n\\]\nInteger coefficients act by repeated addition and negation.",
+      "id": "integer-reconstruction",
+      "lean_fragment": "∀ r : R, r ∈ E ↔ ∃ S : Finset {b : R // b ∈ B},\n              (-1 : R) ^ S.card *\n                ((1 - (S.card : R)) * a - S.sum (fun b => b.val) +\n                  ((S.card / 2 : ℕ) : R) * C) = r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that \\(E\\) admits at least two \\(W(B_n)\\)-orbits if and only if \\(n\\ge 3\\) and, for every \\(a\\in E\\), the test keeps at least two distinct pairs \\((B,C)\\).",
+      "id": "two-orbits-criterion",
+      "lean_fragment": "(∃ f g : Finset (Fin n) → R,\n          faceMagic f ∧ hasEntries f ∧ faceMagic g ∧ hasEntries g ∧ ¬ sameOrbit f g) ↔\n          3 ≤ n ∧ ∀ a ∈ E, ∃ (B₁ B₂ : Finset R) (C₁ C₂ : R),\n            fits a B₁ C₁ ∧ fits a B₂ C₂ ∧ (B₁ ≠ B₂ ∨ C₁ ≠ C₂)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-11e00cf006c02405068ebc80b8834fcce4cd38db",
+  "reading": {
+    "en": {
+      "contribution": "The proposition specifies a finite test using an arbitrary anchor entry, an unordered set of neighboring entries and a candidate common face sum. It characterizes multiple symmetry classes in every odd dimension over any unital ring.",
+      "credit": "Manjul Bhargava posed the odd-dimensional question in the final sentence of the second item of the closing list in Section Six, subsection Two. The TrureTuring contributors supplied the integral reconstruction coordinates for the unrestricted face-magic array problem. The finite entry-set criterion is the present formalization of the separate orbit question.",
+      "motivation": "With a prescribed set of distinct entries, different face-magic arrangements may belong to different symmetry classes. The original question asks how the entry set determines whether multiple classes occur in odd dimension.",
+      "statement": "For which sets of entries \\(E\\) are there at least two orbits of face-magic hypercubes under \\(W(B_n)\\)? Establish the following criterion in terms of the entries.\n\nWrite \\([n]=\\{1,\\ldots,n\\}\\). A labeling \\(f\\) assigns one entry to each subset of \\([n]\\), with every element of \\(E\\) used exactly once. It is face-magic if there is a common sum \\(C\\in R\\) such that every \\(S\\subseteq[n]\\) and every pair of distinct \\(i,j\\in[n]\\setminus S\\) satisfy\n\\[\nf(S)+f(S\\cup\\{i\\})+f(S\\cup\\{j\\})+f(S\\cup\\{i,j\\})=C.\n\\]\nThe group \\(W(B_n)\\) acts by permuting the coordinates and independently flipping them. Thus \\(f\\) and \\(g\\) belong to the same orbit exactly when \\(g(S)=f(T\\mathbin{\\triangle}\\sigma(S))\\) for every \\(S\\subseteq[n]\\), for some \\(T\\subseteq[n]\\) and permutation \\(\\sigma\\) of \\([n]\\). Here \\(\\triangle\\) denotes symmetric difference.\n\nFix any \\(a\\in E\\). For \\(n\\)-element subsets \\(B\\subseteq E\\setminus\\{a\\}\\), take candidate constants \\(C=a+u+v+d\\) with distinct \\(u,v\\in B\\) and \\(d\\in E\\). Keep a pair \\((B,C)\\) exactly when\n\\[\nE=\\left\\{(-1)^{|U|}\\left((1-|U|)a-\\sum_{b\\in U} b+\n  \\left\\lfloor\\frac{|U|}{2}\\right\\rfloor C\\right)\\ \\middle|\\ U\\subseteq B\\right\\}.\n\\]\nInteger coefficients act by repeated addition and negation. Prove that \\(E\\) admits at least two \\(W(B_n)\\)-orbits if and only if \\(n\\ge 3\\) and, for every \\(a\\in E\\), the test keeps at least two distinct pairs \\((B,C)\\).",
+      "title": "Multiple orbits of odd-dimensional face-magic hypercubes with prescribed entries"
+    },
+    "zh": {
+      "contribution": "本命题使用任意锚点条目、无序邻点集与候选共同面和，提出一个有限检验，刻画任意含幺环上正奇数维面幻超立方体存在多个对称轨道的条件。",
+      "credit": "Manjul Bhargava 在论文第六节第二小节末尾提问列表第二项末句提出奇维子问。TrureTuring 贡献者在无条目限制的面幻数组问题中给出整数系数重构坐标。本次形式化使用该重构方法表达独立的条目集轨道问题。",
+      "motivation": "给定互异条目组成的有限集合后，面幻排列可能分属不同的坐标对称轨道。原作者询问在奇数维情形下，如何由条目集判断是否存在多个轨道。",
+      "statement": "哪些条目集 \\(E\\) 能使面幻超立方体在 \\(W(B_n)\\) 的作用下形成至少两个轨道？证明下列以条目为输入的判据。\n\n记 \\([n]=\\{1,\\ldots,n\\}\\)。标号 \\(f\\) 给 \\([n]\\) 的每个子集分配一个条目，且 \\(E\\) 中每个元素恰好使用一次。如果存在共同和 \\(C\\in R\\)，使得对所有 \\(S\\subseteq[n]\\) 和所有互异的 \\(i,j\\in[n]\\setminus S\\) 都有\n\\[\nf(S)+f(S\\cup\\{i\\})+f(S\\cup\\{j\\})+f(S\\cup\\{i,j\\})=C,\n\\]\n就称该标号为面幻标号。群 \\(W(B_n)\\) 可置换各坐标并独立翻转各坐标。也就是说，当且仅当存在 \\(T\\subseteq[n]\\) 和 \\([n]\\) 的置换 \\(\\sigma\\)，使所有 \\(S\\subseteq[n]\\) 都满足 \\(g(S)=f(T\\mathbin{\\triangle}\\sigma(S))\\)时，\\(f\\) 和 \\(g\\) 属于同一轨道。这里 \\(\\triangle\\) 表示对称差。\n\n任取 \\(a\\in E\\)。对 \\(E\\setminus\\{a\\}\\) 的每个 \\(n\\) 元子集 \\(B\\)，取候选常数 \\(C=a+u+v+d\\)，其中 \\(u,v\\in B\\) 互异且 \\(d\\in E\\)。当且仅当\n\\[\nE=\\left\\{(-1)^{|U|}\\left((1-|U|)a-\\sum_{b\\in U} b+\n  \\left\\lfloor\\frac{|U|}{2}\\right\\rfloor C\\right)\\ \\middle|\\ U\\subseteq B\\right\\}\n\\]\n时，保留数对 \\((B,C)\\)。整数系数通过加法和取负作用。证明 \\(E\\) 产生至少两个 \\(W(B_n)\\) 轨道，当且仅当 \\(n\\ge 3\\) 且对所有 \\(a\\in E\\)，上述检验都保留至少两个不同的数对 \\((B,C)\\)。",
+      "title": "指定条目集的奇维面幻超立方体的多轨道判据"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-060108-6236-BhargavaOddFaceMagicHypercubeOrbits",
+  "review_scope": {
+    "boundary_cases": "One dimension is included and gives a single coordinate-flip orbit. Odd dimensions at least three have actual squares and a unique common face sum for a valid labeling. The zero ring has no entry set of the required size.",
+    "correspondence": {
+      "conclusion": "The frozen equivalence gives an explicit finite criterion for the existence of two ordinary symmetry orbits, using distinct accepted data pairs at every possible anchor and the dimension lower bound.",
+      "correspondence": "The paper supplies the question and face equation. The fixed integral reconstruction supplies the array formula. Normalizing the unique anchor, forgetting the ordering of neighbors and identifying equal common sums justify the choice of pair data for the criterion.",
+      "definitions": "The cube is indexed by all coordinate subsets, a labeling uses each prescribed entry once, face sums agree on every coordinate square, and the symmetry action uses arbitrary flips and coordinate permutations.",
+      "hypotheses": "A unital ring of arbitrary characteristic, a positive odd natural dimension, and a finite set whose cardinality equals the number of cube vertices match the inherited scope of the source question.",
+      "reviewer": "site-review-uJEqiaowx-5HgnTYheFSDjEoXuNTG4njMPQak0HVUx4",
+      "scope": "The whole odd-dimensional prescribed-entry multiple-orbit question is represented by the criterion. The adjacent even-dimensional question, unrestricted module question, and real subset-sum collision questions are separate source items.",
+      "source_statement": "Section Six, subsection Two, printed page twenty-nine, second item explicitly asks the analogous prescribed-entry orbit question for odd dimensions. The preceding sentence specifies arbitrary rings, entry-set cardinality and the ordinary Weyl group."
+    },
+    "dependencies": "Mathlib supplies the ring and finite-set primitives of the target. The fixed TrureTuring face-magic module file supplies auxiliary integral reconstruction and array uniqueness results. The original article supplies the face equation and the ordinary symmetry group.",
+    "domains": "All rings with identity, all odd natural dimensions and all finite subsets of the ring of the prescribed size are covered. Integer coefficients use ring casts after natural-number cardinality operations.",
+    "nonvacuity": "The cardinality requirement implies a nonempty finite entry set and a vertex domain of equal cardinality. A qualifying pair gives the entire entry set as its image, so the reconstructed labeling is bijective.",
+    "preparer": "site-publication-11e00cf006c02405068ebc80b8834fcce4cd38db",
+    "reviewer": "site-review-uJEqiaowx-5HgnTYheFSDjEoXuNTG4njMPQak0HVUx4",
+    "source_sha256": "bc998794d299285f4df0976a562ea852dffe4ae1ac5652086c149a751d4a4066",
+    "target_digest": "49e33776f652fbd96fa8146ccaecde39c7e97a1ff4155dd0456ab7f699146dba"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Manjul Bhargava"
+    ],
+    "locator": "Section Six, subsection Two, printed page twenty-nine, the final sentence of the second item in the closing list of questions.",
+    "path": "README.md",
+    "prior_credit": "Manjul Bhargava posed the odd-dimensional orbit question. The finite test uses the integral reconstruction formula proved by the TrureTuring contributors for unrestricted face-magic arrays.",
+    "revision": "11e00cf006c02405068ebc80b8834fcce4cd38db",
+    "sha256": "bc998794d299285f4df0976a562ea852dffe4ae1ac5652086c149a751d4a4066"
+  },
+  "source_digest": "bc998794d299285f4df0976a562ea852dffe4ae1ac5652086c149a751d4a4066",
+  "sources": {
+    "README.md": {
+      "sha256": "bc998794d299285f4df0976a562ea852dffe4ae1ac5652086c149a751d4a4066"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    ∀ (R : Type*) [Ring R] (n : ℕ), Odd n →\n      ∀ (E : Finset R), E.card = 2 ^ n →\n        let faceMagic : (Finset (Fin n) → R) → Prop := fun f =>\n          ∃ C : R, ∀ (S : Finset (Fin n)) (i j : Fin n),\n            i ∉ S → j ∉ S → i ≠ j →\n              f S + f (insert i S) + f (insert j S) + f (insert i (insert j S)) = C\n        let hasEntries : (Finset (Fin n) → R) → Prop := fun f =>\n          Function.Injective f ∧ ∀ r : R, r ∈ E ↔ ∃ S : Finset (Fin n), f S = r\n        let sameOrbit : (Finset (Fin n) → R) → (Finset (Fin n) → R) → Prop := fun f g =>\n          ∃ (T : Finset (Fin n)) (σ : Equiv.Perm (Fin n)),\n            ∀ S : Finset (Fin n),\n              let permuted := S.map σ.toEmbedding\n              g S = f ((T \\ permuted) ∪ (permuted \\ T))\n        let fits : R → Finset R → R → Prop := fun a B C =>\n          B ⊆ E ∧ a ∉ B ∧ B.card = n ∧\n            (∃ u ∈ B, ∃ v ∈ B, u ≠ v ∧ ∃ d ∈ E, C = a + u + v + d) ∧\n            ∀ r : R, r ∈ E ↔ ∃ S : Finset {b : R // b ∈ B},\n              (-1 : R) ^ S.card *\n                ((1 - (S.card : R)) * a - S.sum (fun b => b.val) +\n                  ((S.card / 2 : ℕ) : R) * C) = r\n        (∃ f g : Finset (Fin n) → R,\n          faceMagic f ∧ hasEntries f ∧ faceMagic g ∧ hasEntries g ∧ ¬ sameOrbit f g) ↔\n          3 ≤ n ∧ ∀ a ∈ E, ∃ (B₁ B₂ : Finset R) (C₁ C₂ : R),\n            fits a B₁ C₁ ∧ fits a B₂ C₂ ∧ (B₁ ≠ B₂ ∨ C₁ ≠ C₂)\n",
+    "state": "preparing",
+    "target_digest": "49e33776f652fbd96fa8146ccaecde39c7e97a1ff4155dd0456ab7f699146dba"
+  },
+  "target_id": "proposition"
+}

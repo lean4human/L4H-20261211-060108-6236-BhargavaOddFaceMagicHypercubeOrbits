@@ -24,6 +24,30 @@
           "value": "这一判据仅凭指定条目集的子集及其和，就能判定何时存在两种无法通过坐标对称相互转换的面幻排列。它适用于任意特征。"
         }
       },
+      "review": {
+        "boundary_cases": "One dimension is included and gives a single coordinate-flip orbit. Odd dimensions at least three have actual squares and a unique common face sum for a valid labeling. The zero ring has no entry set of the required size.",
+        "correspondence": {
+          "conclusion": "The frozen equivalence gives an explicit finite criterion for the existence of two ordinary symmetry orbits, using distinct accepted data pairs at every possible anchor and the dimension lower bound.",
+          "correspondence": "The paper supplies the question and face equation. The fixed integral reconstruction supplies the array formula. Normalizing the unique anchor, forgetting the ordering of neighbors and identifying equal common sums justify the choice of pair data for the criterion.",
+          "definitions": "The cube is indexed by all coordinate subsets, a labeling uses each prescribed entry once, face sums agree on every coordinate square, and the symmetry action uses arbitrary flips and coordinate permutations.",
+          "hypotheses": "A unital ring of arbitrary characteristic, a positive odd natural dimension, and a finite set whose cardinality equals the number of cube vertices match the inherited scope of the source question.",
+          "reviewer": "site-review-uJEqiaowx-5HgnTYheFSDjEoXuNTG4njMPQak0HVUx4",
+          "scope": "The whole odd-dimensional prescribed-entry multiple-orbit question is represented by the criterion. The adjacent even-dimensional question, unrestricted module question, and real subset-sum collision questions are separate source items.",
+          "source_statement": "Section Six, subsection Two, printed page twenty-nine, second item explicitly asks the analogous prescribed-entry orbit question for odd dimensions. The preceding sentence specifies arbitrary rings, entry-set cardinality and the ordinary Weyl group."
+        },
+        "dependencies": "Mathlib supplies the ring and finite-set primitives of the target. The fixed TrureTuring face-magic module file supplies auxiliary integral reconstruction and array uniqueness results. The original article supplies the face equation and the ordinary symmetry group.",
+        "domains": "All rings with identity, all odd natural dimensions and all finite subsets of the ring of the prescribed size are covered. Integer coefficients use ring casts after natural-number cardinality operations.",
+        "evidence": {
+          "audit_sha256": "435f0ea1fd55399c4e66ce9b780b641e8cb6f9530aac2c63eddfeabeb80f51e4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "714dfbdaa6b188eb3a721295f4cf89554c611d8b4f0053f1055cad6483d133b6"
+        },
+        "nonvacuity": "The cardinality requirement implies a nonempty finite entry set and a vertex domain of equal cardinality. A qualifying pair gives the entire entry set as its image, so the reconstructed labeling is bijective.",
+        "preparer": "site-publication-11e00cf006c02405068ebc80b8834fcce4cd38db",
+        "reviewer": "site-review-uJEqiaowx-5HgnTYheFSDjEoXuNTG4njMPQak0HVUx4",
+        "source_sha256": "bc998794d299285f4df0976a562ea852dffe4ae1ac5652086c149a751d4a4066",
+        "target_digest": "49e33776f652fbd96fa8146ccaecde39c7e97a1ff4155dd0456ab7f699146dba"
+      },
       "source": {
         "authors": [
           "Manjul Bhargava"
@@ -34,7 +58,7 @@
         "revision": "11e00cf006c02405068ebc80b8834fcce4cd38db",
         "sha256": "bc998794d299285f4df0976a562ea852dffe4ae1ac5652086c149a751d4a4066"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "49e33776f652fbd96fa8146ccaecde39c7e97a1ff4155dd0456ab7f699146dba"
     }
   }
