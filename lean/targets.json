@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-060108-6236-BhargavaOddFaceMagicHypercubeOrbits",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For which sets of entries \\(E\\) are there at least two orbits of face-magic hypercubes under \\(W(B_n)\\)? Establish the following criterion in terms of the entries.\n\nWrite \\([n]=\\{1,\\ldots,n\\}\\). A labeling \\(f\\) assigns one entry to each subset of \\([n]\\), with every element of \\(E\\) used exactly once. It is face-magic if there is a common sum \\(C\\in R\\) such that every \\(S\\subseteq[n]\\) and every pair of distinct \\(i,j\\in[n]\\setminus S\\) satisfy\n\\[\nf(S)+f(S\\cup\\{i\\})+f(S\\cup\\{j\\})+f(S\\cup\\{i,j\\})=C.\n\\]\nThe group \\(W(B_n)\\) acts by permuting the coordinates and independently flipping them. Thus \\(f\\) and \\(g\\) belong to the same orbit exactly when \\(g(S)=f(T\\mathbin{\\triangle}\\sigma(S))\\) for every \\(S\\subseteq[n]\\), for some \\(T\\subseteq[n]\\) and permutation \\(\\sigma\\) of \\([n]\\). Here \\(\\triangle\\) denotes symmetric difference.\n\nFix any \\(a\\in E\\). For \\(n\\)-element subsets \\(B\\subseteq E\\setminus\\{a\\}\\), take candidate constants \\(C=a+u+v+d\\) with distinct \\(u,v\\in B\\) and \\(d\\in E\\). Keep a pair \\((B,C)\\) exactly when\n\\[\nE=\\left\\{(-1)^{|U|}\\left((1-|U|)a-\\sum_{b\\in U} b+\n  \\left\\lfloor\\frac{|U|}{2}\\right\\rfloor C\\right)\\ \\middle|\\ U\\subseteq B\\right\\}.\n\\]\nInteger coefficients act by repeated addition and negation. Prove that \\(E\\) admits at least two \\(W(B_n)\\)-orbits if and only if \\(n\\ge 3\\) and, for every \\(a\\in E\\), the test keeps at least two distinct pairs \\((B,C)\\).",
+          "title": "Multiple orbits of odd-dimensional face-magic hypercubes with prescribed entries",
+          "value": "The criterion uses subsets and sums of the prescribed entries to detect when two face-magic arrangements cannot be related by coordinate symmetries. It applies in every characteristic."
+        },
+        "zh": {
+          "statement": "哪些条目集 \\(E\\) 能使面幻超立方体在 \\(W(B_n)\\) 的作用下形成至少两个轨道？证明下列以条目为输入的判据。\n\n记 \\([n]=\\{1,\\ldots,n\\}\\)。标号 \\(f\\) 给 \\([n]\\) 的每个子集分配一个条目，且 \\(E\\) 中每个元素恰好使用一次。如果存在共同和 \\(C\\in R\\)，使得对所有 \\(S\\subseteq[n]\\) 和所有互异的 \\(i,j\\in[n]\\setminus S\\) 都有\n\\[\nf(S)+f(S\\cup\\{i\\})+f(S\\cup\\{j\\})+f(S\\cup\\{i,j\\})=C,\n\\]\n就称该标号为面幻标号。群 \\(W(B_n)\\) 可置换各坐标并独立翻转各坐标。也就是说，当且仅当存在 \\(T\\subseteq[n]\\) 和 \\([n]\\) 的置换 \\(\\sigma\\)，使所有 \\(S\\subseteq[n]\\) 都满足 \\(g(S)=f(T\\mathbin{\\triangle}\\sigma(S))\\)时，\\(f\\) 和 \\(g\\) 属于同一轨道。这里 \\(\\triangle\\) 表示对称差。\n\n任取 \\(a\\in E\\)。对 \\(E\\setminus\\{a\\}\\) 的每个 \\(n\\) 元子集 \\(B\\)，取候选常数 \\(C=a+u+v+d\\)，其中 \\(u,v\\in B\\) 互异且 \\(d\\in E\\)。当且仅当\n\\[\nE=\\left\\{(-1)^{|U|}\\left((1-|U|)a-\\sum_{b\\in U} b+\n  \\left\\lfloor\\frac{|U|}{2}\\right\\rfloor C\\right)\\ \\middle|\\ U\\subseteq B\\right\\}\n\\]\n时，保留数对 \\((B,C)\\)。整数系数通过加法和取负作用。证明 \\(E\\) 产生至少两个 \\(W(B_n)\\) 轨道，当且仅当 \\(n\\ge 3\\) 且对所有 \\(a\\in E\\)，上述检验都保留至少两个不同的数对 \\((B,C)\\)。",
+          "title": "指定条目集的奇维面幻超立方体的多轨道判据",
+          "value": "这一判据仅凭指定条目集的子集及其和，就能判定何时存在两种无法通过坐标对称相互转换的面幻排列。它适用于任意特征。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Manjul Bhargava"
+        ],
+        "locator": "Section Six, subsection Two, printed page twenty-nine, the final sentence of the second item in the closing list of questions.",
+        "path": "README.md",
+        "prior_credit": "Manjul Bhargava posed the odd-dimensional orbit question. The finite test uses the integral reconstruction formula proved by the TrureTuring contributors for unrestricted face-magic arrays.",
+        "revision": "11e00cf006c02405068ebc80b8834fcce4cd38db",
+        "sha256": "bc998794d299285f4df0976a562ea852dffe4ae1ac5652086c149a751d4a4066"
+      },
+      "state": "preparing",
+      "target_digest": "49e33776f652fbd96fa8146ccaecde39c7e97a1ff4155dd0456ab7f699146dba"
+    }
+  }
 }
